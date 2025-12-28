@@ -1,0 +1,389 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+    /* Color Palette */
+    --primary-color: #003366;       /* Deep Navy */
+    --accent-color: #e63946;        /* Urgent Red */
+    --text-dark: #1d1d1f;           /* Modern Black */
+    --text-light: #6e6e73;          /* Soft Gray */
+    --bg-light: #f5f5f7;            /* Apple-style light gray */
+    --white: #ffffff;
+    
+    /* Layout */
+    --border-radius: 16px;          /* Slightly rounder for modern look */
+    --container-width: 1100px;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother animation */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--white);
+    /* Mobile safe area padding for sticky button */
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+/* Headings Typography */
+h1, h2, h3, h4 {
+    letter-spacing: -0.02em; /* Tighter tracking looks more premium */
+}
+
+/* =========================================
+   2. MOBILE STICKY CALL BUTTON
+   ========================================= */
+.mobile-sticky-call {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--accent-color);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 15px;
+    padding-bottom: calc(15px + env(safe-area-inset-bottom)); /* iPhone Notch Support */
+    z-index: 1000;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    backdrop-filter: blur(5px); /* Subtle glass effect */
+}
+
+@media (min-width: 768px) {
+    .mobile-sticky-call { display: none; }
+    body { padding-bottom: 0; }
+}
+
+/* =========================================
+   3. HERO SECTION
+   ========================================= */
+.cta {
+    background: linear-gradient(rgba(0, 51, 102, 0.9), rgba(0, 51, 102, 0.85)), 
+                url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    text-align: center;
+    padding: 8rem 1.5rem 6rem 1.5rem; /* More top padding for breathing room */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.cta h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem); /* Responsive font sizing */
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+}
+
+.cta h2 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 2.5rem;
+    max-width: 650px;
+    opacity: 0.95;
+    line-height: 1.5;
+}
+
+.cta a {
+    background-color: var(--accent-color);
+    color: var(--white);
+    padding: 16px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+}
+
+.cta a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(230, 57, 70, 0.6);
+    background-color: #d13340;
+}
+
+/* =========================================
+   4. FEATURES GRID
+   ========================================= */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: var(--container-width);
+    margin: -50px auto 4rem auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 10;
+}
+
+.feature-item {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06); /* Softer, richer shadow */
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+}
+
+.feature-item i {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 1.2rem;
+}
+
+.feature-item h4 {
+    margin-bottom: 0.8rem;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+/* =========================================
+   5. SERVICES SECTION
+   ========================================= */
+.services {
+    max-width: var(--container-width);
+    margin: 0 auto 6rem auto;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.services h2 {
+    width: 100%;
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 3rem;
+    font-size: 2.2rem;
+}
+
+.service-box {
+    flex: 1 1 320px;
+    background: var(--bg-light);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.service-box:hover {
+    background: var(--white);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.service-box h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+    font-size: 1.4rem;
+}
+
+.service-box ul {
+    list-style: none;
+}
+
+.service-box ul li {
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.service-box ul li i {
+    color: #27ae60;
+    font-size: 1rem;
+}
+
+/* =========================================
+   6. REVIEWS
+   ========================================= */
+.reviews {
+    text-align: center;
+    background-color: var(--white);
+    padding: 4rem 1.5rem;
+}
+
+.reviews h2 {
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+}
+
+/* Responsive Iframe Container */
+.iframe-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.reviews iframe {
+    width: 100%;
+    height: 500px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    background: var(--bg-light);
+}
+
+/* =========================================
+   7. ABOUT US
+   ========================================= */
+.about-us {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: var(--container-width);
+    margin: 6rem auto;
+    padding: 0 1.5rem;
+    align-items: center;
+    gap: 4rem;
+}
+
+.about-us-text {
+    flex: 1 1 400px;
+}
+
+.about-us-text h2 {
+    color: var(--primary-color);
+    margin-bottom: 1.2rem;
+    font-size: 2.2rem;
+}
+
+.about-us-text p {
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+}
+
+.service-areas {
+    background: #eef2f6;
+    padding: 1.8rem;
+    border-radius: 12px;
+    border-left: 5px solid var(--primary-color);
+}
+
+.about-us-image {
+    flex: 1 1 400px;
+    min-height: 420px; /* Taller image */
+    max-width: 400px;
+    background-image: url('https://scontent.fmel18-1.fna.fbcdn.net/v/t39.30808-6/304724340_500580082072751_3864106644084207154_n.png?_nc_cat=108&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=w7PtCOsoTXoQ7kNvwHtGZDe&_nc_oc=AdlN_kOcWSvg9txDVS0wZ1BA2Z4YeXd1Haloa3d1wVvTazqaQKnj24ZaroQzQuBiaE8&_nc_zt=23&_nc_ht=scontent.fmel18-1.fna&_nc_gid=oiENNwCteWMBG_yDYAKUEg&oh=00_AfkzYu7hZojUiAufcaBUZKg9eKY1z9Cey0c0x6IQsy13mA&oe=6956FE75');
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--border-radius);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* =========================================
+   8. PREMIUM MAP
+   ========================================= */
+#map {
+    display: block;
+    width: 90%;
+    max-width: var(--container-width);
+    height: 450px;
+    margin: 0 auto 5rem auto;
+    border-radius: 24px;
+    border: 8px solid var(--white);
+    box-shadow: 0 25px 50px rgba(0, 51, 102, 0.12); /* Polished shadow */
+    filter: saturate(1.1);
+}
+
+/* =========================================
+   9. CONTACT FOOTER
+   ========================================= */
+.contact {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 5rem 1.5rem;
+    text-align: center;
+}
+
+.contact h2 {
+    margin-bottom: 2.5rem;
+    font-size: 2.2rem;
+}
+
+.contact ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.contact ul li {
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact ul li a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.contact ul li a:hover {
+    color: var(--white);
+    text-decoration: underline;
+}
+
+.contact .fa-facebook {
+    font-size: 2.5rem;
+    color: rgba(255,255,255,0.8);
+    transition: var(--transition);
+}
+
+.contact .fa-facebook:hover {
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+/* =========================================
+   10. MOBILE FINE-TUNING
+   ========================================= */
+@media (max-width: 768px) {
+    .cta { padding: 6rem 1.5rem 4rem 1.5rem; }
+    .features { margin-top: 1rem; }
+    .about-us { gap: 2rem; margin: 4rem auto; }
+    
+    .contact ul { 
+        flex-direction: column; 
+        gap: 1.5rem; 
+        align-items: center;
+    }
+
+    #map {
+        width: 92%;
+        height: 350px;
+        margin-bottom: 3rem;
+        border-width: 4px; /* Thinner border on mobile */
+    }
+}
